@@ -1,0 +1,174 @@
+<!DOCTYPE html>  <html lang="ar" dir="rtl">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>قناة الدحيحة - الملحمة الـ 13 المتوهجة</title>  
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">  
+<style>  
+:root {  
+    --bg-dark: #010000;  
+    --card-glass: rgba(20, 0, 0, 0.7);   
+    --scarlet: #ff1100;   
+    --red-glow: #ff0000;  
+}  
+body { margin: 0; font-family: 'Cairo', sans-serif; background: var(--bg-dark); color: #fff; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; text-align: right; }
+
+#shapes-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
+.floating-particle { 
+    position: absolute; fill: none; stroke: var(--scarlet); stroke-width: 1.5; 
+    opacity: 0.4; 
+    filter: drop-shadow(0 0 10px var(--red-glow)) drop-shadow(0 0 20px var(--red-glow)); 
+    animation: floating linear infinite; 
+}
+@keyframes floating { 0% { transform: translateY(0) rotate(0deg); opacity: 0.3; } 50% { transform: translateY(-100px) rotate(180deg); opacity: 0.6; } 100% { transform: translateY(0) rotate(360deg); opacity: 0.3; } }
+
+header { text-align: center; padding: 80px 20px 60px; background: radial-gradient(circle at center, #500000 0%, #000 100%); border-bottom: 4px solid var(--scarlet); box-shadow: 0 5px 30px var(--red-glow); }
+header h1 { color: var(--scarlet); font-size: clamp(2.5rem, 12vw, 6.5rem); margin: 0; font-weight: 900; text-shadow: 0 0 20px var(--red-glow); }
+
+.progress-container { position: sticky; top: 0; z-index: 5000; background: rgba(0, 0, 0, 0.95); padding: 15px 0; backdrop-filter: blur(20px); border-bottom: 2px solid var(--scarlet); }
+.progress-bar-bg { width: 90%; height: 12px; background: rgba(255, 255, 255, 0.05); margin: 0 auto; border-radius: 20px; border: 1px solid var(--scarlet); overflow: hidden; }
+.progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #ff0000, #ff6666, #ff0000); background-size: 200% 100%; animation: fill-shine 2s infinite linear; transition: width 0.6s ease; }
+
+/* ضبط المحاذاة لليمين */
+.container { 
+    width: 95%;
+    max-width: 1000px; 
+    margin: 30px auto 30px 5%; /* هوامش لضبط الوضعية جهة اليمين */
+    padding: 0 15px; 
+    position: relative; 
+    z-index: 10; 
+    flex: 1; 
+}
+
+.day-card { 
+    background: var(--card-glass); 
+    border: 2px solid rgba(255, 17, 0, 0.3); 
+    border-radius: 20px; 
+    margin-bottom: 25px; 
+    transition: all 0.4s ease; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    text-align: right;
+}
+.day-card.active { 
+    border-color: var(--scarlet); 
+    box-shadow: 0 0 25px rgba(255, 17, 0, 0.4);
+    transform: translateX(-10px); /* حركة بسيطة لليمين عند التفعيل */
+}
+
+.day-header { padding: 25px; cursor: pointer; display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; }
+.day-num { 
+    background: var(--scarlet); color: #fff; width: 50px; height: 50px; border-radius: 15px; 
+    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.4rem; 
+    box-shadow: 0 0 15px var(--red-glow); 
+}
+
+.subject-item { padding: 20px 25px; border-top: 1px solid rgba(255, 17, 0, 0.2); display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; }
+.subject-title { font-weight: 900; font-size: 1.1rem; color: #fff; text-shadow: 0 0 10px var(--red-glow); }
+.subject-desc { font-size: 0.9rem; opacity: 0.9; color: #ffcccc; margin-top: 5px; line-height: 1.6; }
+
+.done-btn { 
+    background: transparent; border: 2px solid var(--scarlet); color: #fff; padding: 8px 20px; 
+    border-radius: 10px; cursor: pointer; font-family: 'Cairo'; font-weight: 900; 
+    transition: all 0.3s;
+}
+.done-btn.completed { background: var(--scarlet); border-color: #fff; box-shadow: 0 0 20px var(--red-glow); }
+
+footer { text-align: center; padding: 40px 20px; background: #000; border-top: 3px solid var(--scarlet); }
+footer a { color: #fff; text-decoration: none; font-weight: 900; background: var(--scarlet); padding: 10px 25px; border-radius: 50px; box-shadow: 0 0 15px var(--red-glow); }
+
+@keyframes fill-shine { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+</style>
+</head>  
+<body>  
+<div id="shapes-overlay"></div>  
+
+<header>  
+    <h1>الدحيحة</h1>  
+    <span class="channel-title">نظام الملحمة القتالية 2026 🔥</span>  
+    <div class="azhar-badge">الخطة المتوهجة (13 يوم)</div>  
+</header>  
+
+<div class="progress-container">  
+    <div class="progress-bar-bg"><div class="progress-fill" id="p-fill"></div></div>  
+    <div class="progress-text">نسبه التقدم:<span id="p-text">0</span>%</div>  
+</div>  
+
+<div class="container" id="grid"></div>  
+
+<footer>
+    <p style="margin-bottom: 20px; font-weight: 700; color: var(--scarlet);">جميع الحقوق محفوظة لقناة الدحيحة ©</p>
+    <a href="https://t.me/aldaheha_a" target="_blank">انضم للجيش على تلجرام 🔗</a>
+</footer>
+
+<script>  
+const overlay = document.getElementById('shapes-overlay');  
+for (let i = 0; i < 25; i++) {  
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");  
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("width", "35"); svg.setAttribute("height", "35");  
+    svg.classList.add("floating-particle"); svg.innerHTML = '<path d="M12 2l10 5v10l-10 5-10-5V7l10-5z"/>';  
+    svg.style.left = Math.random() * 100 + 'vw'; svg.style.top = Math.random() * 100 + 'vh';  
+    svg.style.animationDuration = (Math.random() * 10 + 8) + 's'; overlay.appendChild(svg);  
+}  
+
+const schedule = [
+    { d: 1, s: [ {t: "التوحيد (1)", d: "وجود الله + السلبية + القدم + البقاء + المخالفة للحوادث + القيام بالنفس + الوحدانية"}, {t: "رياضيات (1)", d: "المصفوفات + جمع وطرح وضرب المصفوفات + المحددات"} ] },
+    { d: 2, s: [ {t: "تفسير + علوم قرآن (1)", d: "نزول القرآن + تفسير القرآن + المأثور والرأي + سورة المطففين كاملة"}, {t: "النحو (1)", d: "كان وأخواتها + كاد وأخواتها"} ] },
+    { d: 3, s: [ {t: "الفقه (1)", d: "أركان وسنن وهيئات ومبطلات الصلاة + سجود السهو + صلاة الجماعة"}, {t: "إنجليزي + Islamic (1)", d: "Units 7, 8, 9, 10, 11"} ] },
+    { d: 4, s: [ {t: "حديث + علوم حديث (1)", d: "الأحاديث 10-14 + الحسن لذاته ولغيره"}, {t: "العلوم المتكاملة (1)", d: "الغلاف الحيوي واستقراره والعمليات الحيوية"} ] },
+    { d: 5, s: [ {t: "أدب + إنشاء (1)", d: "نثر صدر الإسلام + الحياة الأدبية أموي + شعر أموي"}, {t: "صرف + بلاغة (1)", d: "التصرف والجمود + المبني للمجهول + تعريف المسند إليه بالموصولية"} ] },
+    { d: 6, s: [ {t: "نصوص + مطالعة (1)", d: "رسالة عمر (حفظ) + جرير (7 أبيات) + الحجاج (10 أسطر)"}, {t: "رياضيات (2)", d: "حل المعادلات والمثلث + زوايا الارتفاع + القطاع والقطعة والمساحات"} ] },
+    { d: 7, s: [ {t: "التوحيد (2)", d: "القدرة + الإرادة + العلم + الحياة + الكلام + السمع + البصر + نصوص التشبيه"}, {t: "النحو (2)", d: "إن وأخواتها + ظن وأخواتها"} ] },
+    { d: 8, s: [ {t: "تفسير + علوم قرآن (2)", d: "سور: الانشقاق، البروج، الطارق، الأعلى + تثبيت كافة المحاور"}, {t: "العلوم المتكاملة (2)", d: "الإخراج والاتزان الداخلي + الإحساس والاستجابة"} ] },
+    { d: 9, s: [ {t: "الفقه (2)", d: "صلاة الجمعة والعيدين والجنازة + كتاب الزكاة (إبل، بقر، غنم)"}, {t: "رياضيات (1/2)", d: "المعكوس الضربي + المتباينات + البرمجة الخطية + المتطابقات المثلثية"} ] },
+    { d: 10, s: [ {t: "حديث + علوم حديث (2)", d: "الأحاديث 15-18 + الحديث الضعيف + أحوال الرواة + الكتب الستة"}, {t: "إنجليزي + Islamic (2)", d: "Unit 12 + Islamic Units 5 & 6 كاملة"} ] },
+    { d: 11, s: [ {t: "أدب + إنشاء (2)", d: "الفهم الدقيق + حل الشعر وعقد النثر + إجادة الإنشاء + الترقيم"}, {t: "صرف + بلاغة (2)", d: "الصحة والاعتلال + الفعل المعتل + الإشارة + تقديم المسند إليه + الالتفات"} ] },
+    { d: 12, s: [ {t: "نصوص + مطالعة (2)", d: "المطالعة: بلاء أعظم + كفاح الشعوب + حب الوطن + المروءة"}, {t: "العلوم المتكاملة (3)", d: "النانو تكنولوجي + الغلاف الصخري وتوازنه ومواده"} ] },
+    { d: 13, s: [ {t: "رياضيات (2/2)", d: "الهندسة التحليلية + معادلة الخط المستقيم + التقسيم + المتجهات والعمليات عليها"}, {t: "مراجعة تثبيت", d: "مراجعة شاملة نهائية لكافة الدروس لضمان التميز"} ] }
+];
+
+let tCount = 0, dCount = 0;
+const grid = document.getElementById('grid');
+
+schedule.forEach(day => {
+    tCount += day.s.length;
+    const card = document.createElement('div');
+    card.className = 'day-card';
+    card.innerHTML = `
+        <div class="day-header" onclick="toggle(this)">
+            <div class="day-num">${day.d}</div>
+            <div style="font-weight:900; flex:1; margin-right:15px; font-size:1.2rem;">تحدي اليوم ${day.d}</div>
+            <span style="font-size:1.2rem; color:var(--scarlet);">▼</span>
+        </div>
+        <div class="content" style="display:none">
+            ${day.s.map(task => `
+                <div class="subject-item">
+                    <button class="done-btn" onclick="check(this)">إنجاز</button>
+                    <div style="text-align: right; flex:1; margin-right: 20px;">
+                        <div class="subject-title">${task.t}</div>
+                        <div class="subject-desc">${task.d}</div>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+    grid.appendChild(card);
+});
+
+function toggle(h) {
+    const card = h.parentElement;
+    card.classList.toggle('active');
+    const c = h.nextElementSibling;
+    c.style.display = c.style.display === 'none' ? 'block' : 'none';
+}
+
+function check(b) {
+    b.classList.toggle('completed');
+    if(b.classList.contains('completed')) { b.innerText = '✓ تـم'; dCount++; } 
+    else { b.innerText = 'إنجاز'; dCount--; }
+    const p = Math.round((dCount/tCount)*100);
+    document.getElementById('p-fill').style.width = p + '%';
+    document.getElementById('p-text').innerText = p;
+}
+</script>
+</body>
+</html>
